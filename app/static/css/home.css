@@ -1,0 +1,232 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   home.css — Liberty Mills Batch Management System
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --background:         210 13.3% 95.5%;
+    --foreground:         218 33% 9.3%;
+    --card:               0 0% 100%;
+    --card-foreground:    218 33% 9.3%;
+    --primary:            224.3 75% 56.7%;
+    --primary-foreground: 210 40% 98%;
+    --secondary:          210 13.3% 95.5%;
+    --secondary-foreground: 224.3 75% 56.7%;
+    --muted:              210 40% 96.1%;
+    --muted-foreground:   215.4 16.3% 46.9%;
+    --border:             210 13.3% 90%;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    color: hsl(var(--foreground));
+}
+
+/* ── Glass card ─────────────────────────────────────────────────────────── */
+
+.glass-card {
+    background:     rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border:         1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:     0 8px 32px rgba(31, 38, 135, 0.1);
+}
+
+/* ── Card hover ─────────────────────────────────────────────────────────── */
+
+.card-hover {
+    transition: all 0.28s ease;
+    transform: translateY(0);
+}
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(31, 38, 135, 0.15);
+}
+
+/* ── Gradient backgrounds ───────────────────────────────────────────────── */
+
+.gradient-primary  { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.gradient-success  { background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%); }
+.gradient-info     { background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%); }
+.gradient-warning  { background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); }
+.gradient-danger   { background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%); }
+.gradient-dark     { background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%); }
+.gradient-secondary{ background: linear-gradient(135deg, #8e9eab 0%, #eef2f3 100%); }
+
+/* ── Stat numbers ────────────────────────────────────────────────────────── */
+
+.stat-number {
+    font-size:   2.5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+.stat-label {
+    font-size:   0.8125rem;
+    color:       hsl(var(--muted-foreground));
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ── Analytics icon (small square icon inside KPI cards) ────────────────── */
+
+.analytics-icon {
+    width:          44px;
+    height:         44px;
+    display:        flex;
+    align-items:    center;
+    justify-content: center;
+    border-radius:  12px;
+    font-size:      1.125rem;
+    flex-shrink:    0;
+}
+
+/* ── Old icon-wrapper (kept for backward compat with Quick Action cards) ── */
+
+.icon-wrapper {
+    width:          80px;
+    height:         80px;
+    display:        flex;
+    align-items:    center;
+    justify-content: center;
+    border-radius:  20px;
+    margin-bottom:  1.5rem;
+}
+
+/* ── Live badge (header) ─────────────────────────────────────────────────── */
+
+.live-badge {
+    display:        flex;
+    align-items:    center;
+    gap:            6px;
+    background:     rgba(16, 185, 129, 0.12);
+    border:         1px solid rgba(16, 185, 129, 0.35);
+    padding:        5px 12px;
+    border-radius:  999px;
+}
+.live-dot {
+    width:         8px;
+    height:        8px;
+    border-radius: 50%;
+    background:    #10b981;
+    animation:     livePulse 1.6s ease-in-out infinite;
+}
+@keyframes livePulse {
+    0%, 100% { opacity: 1;   transform: scale(1);   }
+    50%       { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* ── Note cards ─────────────────────────────────────────────────────────── */
+
+.note-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.note-card:hover {
+    transform:  translateX(4px);
+    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.1);
+}
+.note-textarea {
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* ── Toast slide-up ─────────────────────────────────────────────────────── */
+
+.toast-slide {
+    animation: toastSlide 0.3s ease;
+}
+@keyframes toastSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Quick Action card helpers ───────────────────────────────────────────── */
+
+.abs-circle {
+    position:     absolute;
+    width:        128px;
+    height:       128px;
+    border-radius: 50%;
+    background:   rgba(255,255,255,0.12);
+}
+.abs-circle.top-right  { top: -40px;    right: -40px; }
+.abs-circle.bottom-left{ bottom: -40px; left:  -40px; }
+
+.nav-icon-wrap {
+    width:           64px;
+    height:          64px;
+    border-radius:   16px;
+    background:      rgba(255,255,255,0.2);
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+}
+.nav-icon-light { background: rgba(255,255,255,0.3); }
+
+.nav-badge {
+    background:    rgba(255,255,255,0.2);
+    padding:       4px 12px;
+    border-radius: 999px;
+    font-size:     0.8125rem;
+    font-weight:   500;
+}
+.nav-badge-light { background: rgba(255,255,255,0.35); }
+
+.nav-pill {
+    background:    rgba(255,255,255,0.2);
+    padding:       4px 12px;
+    border-radius: 999px;
+    font-size:     0.8125rem;
+}
+.nav-pill-light { background: rgba(255,255,255,0.35); }
+
+/* ── KBD hint ────────────────────────────────────────────────────────────── */
+
+kbd.kbd {
+    display:         inline-block;
+    font-size:       0.7rem;
+    background:      #f3f4f6;
+    border:          1px solid #d1d5db;
+    border-radius:   4px;
+    padding:         1px 5px;
+    font-family:     ui-monospace, monospace;
+    color:           #374151;
+}
+
+/* ── Scrollbar styling for notes container ───────────────────────────────── */
+
+#notesContainer {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+#notesContainer::-webkit-scrollbar       { width: 5px; }
+#notesContainer::-webkit-scrollbar-track { background: transparent; }
+#notesContainer::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+/* ── Activity icon classes ───────────────────────────────────────────────── */
+
+.activity-icon.trolley_attached   { background: linear-gradient(135deg,#667eea,#764ba2); color:#fff; }
+.activity-icon.process_input      { background: linear-gradient(135deg,#0ba360,#3cba92); color:#fff; }
+.activity-icon.process_output     { background: linear-gradient(135deg,#0ba360,#3cba92); color:#fff; }
+.activity-icon.trolley_transferred{ background: linear-gradient(135deg,#00c9ff,#92fe9d); color:#1a1a1a; }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .stat-number { font-size: 2rem; }
+    .icon-wrapper { width: 60px; height: 60px; }
+}
+
+/* ── btn-pulse (kept for backward compat) ────────────────────────────────── */
+
+.btn-pulse { animation: pulse 2s infinite; }
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0   rgba(99,102,241,0.4); }
+    70%  { box-shadow: 0 0 0 10px rgba(99,102,241,0);   }
+    100% { box-shadow: 0 0 0 0   rgba(99,102,241,0);   }
+}
+
+.text-primary { color: hsl(var(--primary)); }
+.loading      { opacity: 0.6; pointer-events: none; }

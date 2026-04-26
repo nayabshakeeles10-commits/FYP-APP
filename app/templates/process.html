@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Connectivity - TFT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="bg-secondary font-inter">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-card border-r border-border shadow-sm flex flex-col">
+            <!-- Logo/Header -->
+            <div class="p-6 border-b border-border">
+                <div class="flex items-center gap-3">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="TFT Logo" class="w-10 h-10">
+                    <div>
+                        <h1 class="text-2xl font-bold text-primary">TFT</h1>
+                        <p class="text-xs text-muted-foreground">Trolley Form System</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <a href="/" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Trolley Form</span>
+                </a>
+
+                <a href="process.html" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Process Connectivity</span>
+                </a>
+
+                <a href="process-info.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Process Info</span>
+                </a>
+
+                <a href="trolley-info.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10h10a2 2 0 002-2V9a2 2 0 00-2-2H9m0 10V7m0 0h10"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Trolley Info</span>
+                </a>
+
+                <a href="barcode.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h4v16H3V4zm6 0h2v16H9V4zm4 0h4v16h-4V4zm6 0h2v16h-2V4z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Barcode Info</span>
+                </a>
+
+                <a href="history.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">History</span>
+                </a>
+
+                <a href="users.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">User Data</span>
+                </a>
+
+                <a href="settings.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Settings</span>
+                </a>
+            </nav>
+
+            <!-- Footer -->
+            <div class="p-4 border-t border-border">
+                <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 rounded-lg w-full text-foreground hover:bg-sidebar-accent transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-auto">
+            <div class="min-h-screen bg-secondary p-8">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Header -->
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-foreground mb-2">Process Connectivity</h1>
+                        <p class="text-muted-foreground">Connect trolley barcode with process barcode</p>
+                    </div>
+
+                    <!-- Tab Navigation -->
+                    <div class="flex border-b border-border mb-6">
+                        <button id="inputTabBtn" class="px-6 py-3 font-semibold text-sm transition-colors border-b-2 border-green-500 text-primary" onclick="switchTab('input')">
+                            Process Input Connectivity
+                        </button>
+                        <button id="outputTabBtn" class="px-6 py-3 font-semibold text-sm transition-colors border-b-2 border-red-500 text-muted-foreground hover:text-foreground" onclick="switchTab('output')">
+                            Process Output Transfer
+                        </button>
+                    </div>
+
+                    <!-- Main Card -->
+                    <div class="bg-card rounded-lg border border-border p-8 shadow-sm">
+                        <!-- Common Section Info -->
+                        <div class="mb-6">
+                            <h2 id="sectionTitle" class="text-xl font-bold text-foreground mb-1">Process Input Connectivity</h2>
+                            <p id="sectionDesc" class="text-sm text-muted-foreground">Connect trolley input to process input barcode.</p>
+                        </div>
+
+                        <!-- Scan Buttons Section -->
+                        <div class="space-y-6 mb-8">
+                            <!-- Trolley Barcode Scan (Legacy - hidden but kept for logic) -->
+                            <div class="space-y-3 hidden">
+                                <label class="block text-sm font-semibold text-foreground">
+                                    Trolley Barcode
+                                </label>
+                                <button type="button" id="scanTrolleyBtn" class="w-full flex items-center justify-center gap-3 px-6 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors shadow-sm">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h4v16H3V4zm6 0h2v16H9V4zm4 0h4v16h-4V4zm6 0h2v16h-2V4z"></path>
+                                    </svg>
+                                    Scan Trolley Barcode
+                                </button>
+                                <div id="trolleyBarcodeDisplay" class="hidden mt-3 p-4 bg-secondary rounded-lg border border-border">
+                                    <p class="text-sm text-muted-foreground mb-1">Scanned Trolley:</p>
+                                    <p id="trolleyBarcodeText" class="text-lg font-bold text-foreground"></p>
+                                </div>
+                            </div>
+
+                            <!-- Process Barcode Scan -->
+                            <div class="space-y-3">
+                                <label id="processBarcodeLabel" class="block text-sm font-semibold text-foreground">
+                                    Process Input Barcode (PR-xx-in)
+                                </label>
+                                <button type="button" id="scanProcessBtn" class="w-full flex items-center justify-center gap-3 px-6 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors shadow-sm">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h4v16H3V4zm6 0h2v16H9V4zm4 0h4v16h-4V4zm6 0h2v16h-2V4z"></path>
+                                    </svg>
+                                    Scan Process Barcode
+                                </button>
+                                <div id="processBarcodeDisplay" class="hidden mt-3 p-4 bg-secondary rounded-lg border border-border">
+                                    <p class="text-sm text-muted-foreground mb-1">Scanned Process:</p>
+                                    <p id="processBarcodeText" class="text-lg font-bold text-foreground"></p>
+                                </div>
+                            </div>
+
+                            <!-- Multi-Trolley Section -->
+                            <div id="multiTrolleySection" class="hidden space-y-4 pt-4 border-t border-border">
+                                <div class="flex items-center justify-between">
+                                    <h3 id="multiTrolleyTitle" class="text-lg font-semibold text-foreground">Add Trolleys to Input (Max 4)</h3>
+                                    <button type="button" id="addTrolleyBtn" class="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors shadow-sm disabled:opacity-50">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                        Add Trolley
+                                    </button>
+                                </div>
+                                <div id="trolleyList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Trolley cards will be added here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Connection Status -->
+                        <div id="connectionStatus" class="hidden mb-8 p-4 rounded-lg border-2">
+                            <div class="flex items-start gap-3">
+                                <svg id="statusIcon" class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"></svg>
+                                <div class="flex-1">
+                                    <p id="statusTitle" class="font-semibold text-foreground mb-1"></p>
+                                    <p id="statusMessage" class="text-sm text-muted-foreground"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex gap-4 pt-6 border-t border-border">
+                            <button type="button" id="connectBtn" class="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                                </svg>
+                                Connect Trolley with Process
+                            </button>
+
+                            <button type="button" id="resetConnectivityBtn" class="flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-foreground rounded-lg font-semibold hover:bg-border transition-colors border border-border">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Information Card -->
+                    <div class="mt-6 bg-blue-50 dark:bg-blue-950 rounded-lg border border-blue-200 dark:border-blue-900 p-6">
+                        <div class="flex gap-3">
+                            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h3 class="font-semibold text-blue-900 dark:text-blue-100 mb-2">How to use:</h3>
+                                <ol class="text-sm text-blue-800 dark:text-blue-200 space-y-1 list-decimal list-inside">
+                                    <li>Select either "Input Connectivity" or "Output Transfer" tab</li>
+                                    <li>Scan the appropriate process barcode</li>
+                                    <li>Add up to 4 trolleys using the "Add Trolley" button</li>
+                                    <li>Click the action button to complete the process</li>
+                                    <li>Use "Reset" to start a new operation</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-card border border-border rounded-lg shadow-lg p-4 transform translate-y-full transition-transform duration-300 hidden">
+        <div class="flex items-center gap-3">
+            <svg id="toastIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"></svg>
+            <div>
+                <p id="toastTitle" class="font-semibold text-foreground"></p>
+                <p id="toastMessage" class="text-sm text-muted-foreground"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/process.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+18 / 04 / 26: 
+
+
+Changes needed:
+--> Entry point shall be home page (home.html), currently when app is launched it takes user directly to trolley form
+
+--> On top of home page its says admin user, link it correctly with the user accessing it
+
+--> There are still some issue with barcode scan, test it and correct it
+
+--> User tab showing only when any tab other than trolley form is selected
+
+--> Whenever a trolley is made, in history tab it shows as trolley attached, fix it and show it as trolley created
+
+--> Fix Authetication problem
+
+--> History tab shall have better searching options and easier filters + it shall be more interactive
+
+--> Add Home page tab in navigation bar
+
+--> Some trolleys are not correctly mirrored
+
+--> Total Barcodes scanned today changes only when barcode is scanned from barcode info tab, it shall increment too when any process is connected to disconnected
+
+--> All process are named unknown process, fix it 
+
+--> Fix Trolley info tab, it shall show empty if trolley doens't has certain parameters maybe like customer etc
+
+--> Although I renamed the process correctly but randomly they gets renamed to unknown process, fix it maybe controller.py is renaming them
+
+--> Some things are not hardcoded for example in process_info.html cards are programmed to appear in process_info.js instead of the html file fix it and hardcode them,
+    similarly in many files this is the same too, view codex logs and fix it
+
+New changes after visit:
+
+1. barcode.html shows grey receive date and order receive date in something like this:
+fri, 10 apr, 2026 00:00:00 GMT 
+
+SOLVED: 
+changed barcode.js to remove 00:00:00 GMT
+
+
+2. Previously if any trolley is made with null parameters it was not able to fill those null 
+parameters with some values when taken from the output so its fixed now by changing:
+
+SOLVED: 
+Made changes to process_controller.py
+
+3. Added Analytics on home page 18/04/26
+
+Added new file called Analytics_migration.sql which create 3 new tables: 
+ Analytics (singleton counters), analytics_daily (per-day rows), analytics_notes.
+
+Added new files analytics_controller.py, analytics_utils.py
+
+Modified home.html, home.css and home.js to correctly show changes in analytics dashboard
+Changed app.js
+
+
+4. Edited Process output transfer tab in Process Connectivity Tab to be able to change Finish Widt and Lot No 
+   when taking the output:
+
+   Edited Process.js To add a blank text field which will require lot no and total length
+   Edited process_controller.py to correctly change lot no and total length of output trolley
+
+5. Edited Process Info Tab:
+    Active Process tab was renamed to "Process" Tab and now shows all process with all the trolleys each process had
+
+    Completed on Trolley tab is now connected to view_history_with_duration table and process input created
+    is shown as orange card while process completed card is now shown as green
+
+    Each Card now shows following parameters: 
+
+    Event Type (blue if process output and yellow if process input)
+    Process Name 
+    Input trolley (this field shall be a little more appearable and more visible than other fields)
+    Output Trolley (if its NULL it shall appear in red)
+    process_start_time
+    Process_end_time (again if null shall appear in red)
+    Duration (shall be in following format: Hours:Minutes:Seconds)
+    Status (if completed then in green if in_progress in yellow)
+
+
+    Edited Files: 
+
+    For Completed On Trolleys Tab: 
+    Edited process_controller.py to use view_history_with_duration table for correct history
+    Edited process_info.html to account for those changes and receive that changes from the front end
+    Process_info.js changed to render the frontend
+
+    For Process Tab:
+    process_controller.py changed to read from process_barcodes.
+    process_info.html, tab label changed from Active Process to Process
+    process_info.js process cards now show an Idle badge/style for empty processes, and the empty-state text was updated accordingly.
+
+
+6. Renamed Process names using follwing commands:
+
+    UPDATE process_barcodes
+    SET process_name = 'Desize'
+    WHERE barcode LIKE 'PR-01%';
+
+    UPDATE process_barcodes
+    SET process_name = 'Bleach'
+    WHERE barcode LIKE 'PR-02%';
+
+    UPDATE process_barcodes
+    SET process_name = 'Wash'
+    WHERE barcode LIKE 'PR-03%';
+
+    Now each process is correctly named
+
+    process_controller.py changed to corecctly read from view_history_with_duration tab 
+
+7. Created a new file Database_Schema_Combined.sql, this file can create a combined and correct database for the modiified app.
+
+
+
+
+
+
+
+USE FOLLOWING CMD for making analytics table in ur database:
+
+mysql -u root -p trolley_tracking < analytics_migration.sql 
+
+OR if above command throws error
+
+Get-Content .\analytics_migration.sql | & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+
+I HAVENT TESTED MUCH
+
+
+
+
+// ignore these //
+
+
+Changes Before 3rd visit:
+
+App.js is changed to account for progress bar
+App.py changed to correctly link to home page
+
+Update Trolley info tab to show each trolley as 

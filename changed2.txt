@@ -1,0 +1,3 @@
+Based on the changes we were told:
+At each end the when output is taken:
+Lot no and length
